@@ -180,7 +180,7 @@ assets/                  # Stimulus controllers and JS entry point
 
 ### Prerequisites
 
-- PHP 8.5+ with `sodium`, `intl`, and either `pdo_pgsql` or `pdo_mysql` extension
+- PHP 8.3 or 8.5 with `sodium`, `intl`, and either the `pdo_pgsql` or `pdo_mysql` extension. Production runs PHP 8.3; PHP 8.5 is recommended for local development.
 - [Composer](https://getcomposer.org/)
 - PostgreSQL 16+ or MySQL 8.0+
 
