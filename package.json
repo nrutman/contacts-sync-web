@@ -2,20 +2,13 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "lint": "eslint assets/",
-        "format:check": "prettier --check 'assets/**/*.js' 'assets/**/*.css'",
-        "format": "prettier --write 'assets/**/*.js' 'assets/**/*.css'"
-    },
-    "prettier": {
-        "tabWidth": 4,
-        "singleQuote": true,
-        "trailingComma": "all"
+        "lint": "oxlint assets/",
+        "format:check": "oxfmt --check assets/",
+        "format": "oxfmt assets/"
     },
     "packageManager": "pnpm@10.30.3",
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "eslint": "^10.0.3",
-        "globals": "^17.4.0",
-        "prettier": "^3.8.1"
+        "oxfmt": "0.62.0",
+        "oxlint": "1.77.0"
     }
 }

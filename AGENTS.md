@@ -33,7 +33,7 @@ Fix PHP code style:
 composer run-script cs-fix
 ```
 
-Check JS / CSS formatting (Prettier):
+Check JS / CSS formatting (Oxfmt):
 ```
 pnpm format:check
 ```
@@ -54,12 +54,16 @@ composer run-script test && composer run-script cs
 
 If `cs` reports violations, fix them with `composer run-script cs-fix`, then re-run tests to confirm nothing broke.
 
-After ANY change to JS or CSS files under `assets/`, also run the Prettier check:
+After ANY change to JS or CSS files under `assets/`, also run the Oxfmt check:
 ```
 pnpm format:check
 ```
 
 If it reports drift, fix with `pnpm format` and re-run. CI runs `pnpm format:check` as a separate job, so JS formatting issues won't surface in `composer cs`.
+
+## Dependency Updates
+
+Only upgrade to package versions that have been published for at least 3 days. pnpm enforces this through `minimumReleaseAge` in `pnpm-workspace.yaml`; apply the same minimum age manually when updating Composer or any other package manager without a native release-age gate.
 
 ## PR CI Monitoring
 
@@ -86,8 +90,8 @@ When additional commits significantly change the scope or impact of a PR, update
 
 ## Architecture Notes
 
-- **PHP 8.3 compatibility is required** (as of 2026-03-17). The production server runs PHP 8.3. Do not upgrade dependencies to versions that require PHP 8.4+, and do not use PHP 8.4+ features (property hooks, asymmetric visibility, `array_find()`, etc.). The `platform.php` setting in `composer.json` enforces this at the dependency level.
-- PHP >=8.3 with Symfony 7.2. Use constructor promotion and PHP 8+ features (attributes, named arguments, readonly properties, etc.) where appropriate.
+- **PHP 8.3 compatibility is required.** The production server and CI run PHP 8.3, while local development uses PHP 8.5. Do not upgrade dependencies to versions that require PHP 8.4+, and do not use PHP 8.4+ features (property hooks, asymmetric visibility, `array_find()`, etc.), because production must remain compatible with PHP 8.3. The `platform.php` setting in `composer.json` enforces the production version at the dependency level.
+- PHP >=8.3 with Symfony 7.2. Use constructor promotion and PHP 8+ features (attributes, named arguments, readonly properties, etc.) where appropriate, while remaining compatible with PHP 8.3.
 - PSR-4 autoloading: `App\` → `src/`, `App\Tests\` → `tests/`.
 - Symfony autowiring and autoconfigure are enabled. New services placed in `src/` are registered automatically — no manual service definitions needed unless non-standard wiring is required.
 - Doctrine ORM entities live in `src/Entity/` and are excluded from the service container. Repositories in `src/Repository/` are auto-registered. When adding, removing, or changing entities, update both the Mermaid ERD and the entity descriptions in [src/Entity/README.md](src/Entity/README.md) to match.
