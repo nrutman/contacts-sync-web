@@ -1,5 +1,6 @@
 # Application files and folders
 /tmp
+/error_log
 
 # Composer dependencies
 /vendor
@@ -7,6 +8,8 @@
 # Editor settings
 /.idea
 /.claude/settings.local.json
+*.swp
+*.swo
 
 ###> symfony/framework-bundle ###
 /.env.local
