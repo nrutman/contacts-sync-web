@@ -26,6 +26,6 @@ return [
         'version' => '7.3.0',
     ],
     'p-map' => [
-        'version' => '7.0.4',
+        'version' => '7.1.2',
     ],
 ];

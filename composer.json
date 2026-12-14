@@ -62,7 +62,12 @@
         },
         "sort-packages": true,
         "platform": {
-            "php": "8.3.30"
+            "php": "8.3.37"
+        },
+        "policy": {
+            "cooldown": {
+                "period": "72 hours"
+            }
         },
         "allow-plugins": {
             "symfony/flex": true,
