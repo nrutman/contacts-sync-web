@@ -10,6 +10,8 @@ use App\Repository\OrganizationRepository;
 use App\Repository\SyncListRepository;
 use App\Repository\SyncRunRepository;
 use Mockery as m;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -46,6 +48,25 @@ class SyncHistoryControllerTest extends AbstractControllerTestCase
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame('/settings', $response->getTargetUrl());
         $this->assertNotEmpty($this->flashes('warning'));
+    }
+
+    #[DataProvider('malformedQueryProvider')]
+    public function testIndexRejectsMalformedQuery(array $query): void
+    {
+        $this->organizationRepository->shouldReceive('findOne')->andReturn(new Organization());
+
+        $this->expectException(BadRequestException::class);
+
+        $this->controller->index(new Request($query));
+    }
+
+    public static function malformedQueryProvider(): array
+    {
+        return [
+            'invalid page' => [['page' => 'not-a-number']],
+            'array page' => [['page' => ['1']]],
+            'invalid changes filter' => [['changes' => 'not-a-boolean']],
+        ];
     }
 
     public function testIndexPassesPaginationDefaults(): void

@@ -53,7 +53,7 @@ class EncryptionServiceTest extends MockeryTestCase
         $encrypted = $service1->encrypt('secret');
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Decryption failed');
+        $this->expectExceptionMessageIsOrContains('Decryption failed');
 
         $service2->decrypt($encrypted);
     }
@@ -84,7 +84,7 @@ class EncryptionServiceTest extends MockeryTestCase
         $reEncoded = $prefix.base64_encode($tampered);
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Decryption failed');
+        $this->expectExceptionMessageIsOrContains('Decryption failed');
 
         $service->decrypt($reEncoded);
     }
@@ -94,7 +94,7 @@ class EncryptionServiceTest extends MockeryTestCase
         $service = new EncryptionService($this->validKey());
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('too short');
+        $this->expectExceptionMessageIsOrContains('too short');
 
         $service->decrypt('v1:'.base64_encode('short'));
     }
@@ -102,7 +102,7 @@ class EncryptionServiceTest extends MockeryTestCase
     public function testConstructorRejectsInvalidKeyLength(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'Encryption key must be exactly 32 bytes',
         );
 
@@ -200,7 +200,7 @@ class EncryptionServiceTest extends MockeryTestCase
         $service = new EncryptionService($this->validKey());
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'No encryption key available for version 99',
         );
 
@@ -263,7 +263,7 @@ class EncryptionServiceTest extends MockeryTestCase
     public function testPreviousKeysInvalidFormatThrows(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Invalid previous key format');
+        $this->expectExceptionMessageIsOrContains('Invalid previous key format');
 
         new EncryptionService($this->validKey(), 'badformat');
     }
@@ -271,7 +271,7 @@ class EncryptionServiceTest extends MockeryTestCase
     public function testPreviousKeysInvalidVersionThrows(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Key version must be a positive integer');
+        $this->expectExceptionMessageIsOrContains('Key version must be a positive integer');
 
         new EncryptionService($this->validKey(), "0:{$this->validKey()}");
     }

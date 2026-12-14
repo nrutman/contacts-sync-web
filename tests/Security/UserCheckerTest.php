@@ -40,7 +40,7 @@ class UserCheckerTest extends MockeryTestCase
         $user->setIsVerified(false);
 
         $this->expectException(CustomUserMessageAccountStatusException::class);
-        $this->expectExceptionMessage('Your account has not been verified yet. Please check your email for an invitation link.');
+        $this->expectExceptionMessageIsOrContains('Your account has not been verified yet. Please check your email for an invitation link.');
 
         $this->checker->checkPreAuth($user);
     }
@@ -55,7 +55,7 @@ class UserCheckerTest extends MockeryTestCase
         $user->setPassword(null);
 
         $this->expectException(CustomUserMessageAccountStatusException::class);
-        $this->expectExceptionMessage('Your account is not fully set up. Please use the invitation link from your email to set a password.');
+        $this->expectExceptionMessageIsOrContains('Your account is not fully set up. Please use the invitation link from your email to set a password.');
 
         $this->checker->checkPreAuth($user);
     }
@@ -70,7 +70,7 @@ class UserCheckerTest extends MockeryTestCase
         $user->setPassword('');
 
         $this->expectException(CustomUserMessageAccountStatusException::class);
-        $this->expectExceptionMessage('Your account is not fully set up. Please use the invitation link from your email to set a password.');
+        $this->expectExceptionMessageIsOrContains('Your account is not fully set up. Please use the invitation link from your email to set a password.');
 
         $this->checker->checkPreAuth($user);
     }
@@ -108,7 +108,7 @@ class UserCheckerTest extends MockeryTestCase
         $user->setPassword(null);
 
         $this->expectException(CustomUserMessageAccountStatusException::class);
-        $this->expectExceptionMessage('Your account has not been verified yet.');
+        $this->expectExceptionMessageIsOrContains('Your account has not been verified yet.');
 
         $this->checker->checkPreAuth($user);
     }

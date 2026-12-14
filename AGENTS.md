@@ -90,8 +90,8 @@ When additional commits significantly change the scope or impact of a PR, update
 
 ## Architecture Notes
 
-- **PHP 8.3 compatibility is required.** The production server and CI run PHP 8.3, while local development uses PHP 8.5. Do not upgrade dependencies to versions that require PHP 8.4+, and do not use PHP 8.4+ features (property hooks, asymmetric visibility, `array_find()`, etc.), because production must remain compatible with PHP 8.3. The `platform.php` setting in `composer.json` enforces the production version at the dependency level.
-- PHP >=8.3 with Symfony 7.2. Use constructor promotion and PHP 8+ features (attributes, named arguments, readonly properties, etc.) where appropriate, while remaining compatible with PHP 8.3.
+- **PHP 8.5.13 or newer is required.** Production and CI run PHP 8.5.13. Keep `config.platform.php` aligned with the supported production runtime.
+- Symfony 8.2 with constructor promotion, attributes, named arguments, and readonly properties where appropriate.
 - PSR-4 autoloading: `App\` → `src/`, `App\Tests\` → `tests/`.
 - Symfony autowiring and autoconfigure are enabled. New services placed in `src/` are registered automatically — no manual service definitions needed unless non-standard wiring is required.
 - Doctrine ORM entities live in `src/Entity/` and are excluded from the service container. Repositories in `src/Repository/` are auto-registered. When adding, removing, or changing entities, update both the Mermaid ERD and the entity descriptions in [src/Entity/README.md](src/Entity/README.md) to match.

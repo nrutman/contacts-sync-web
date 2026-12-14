@@ -17,7 +17,7 @@ flowchart LR
     Scheduler[Symfony Scheduler] -->|dispatch| Messenger
 ```
 
-The application is a Symfony 7.2 web application with a Turbo + Stimulus SPA-like UI. It syncs contacts from a configurable source provider to a configurable destination provider by following a **source → diff → destination** pipeline:
+The application is a Symfony 8.2 web application with a Turbo + Stimulus SPA-like UI. It syncs contacts from a configurable source provider to a configurable destination provider by following a **source → diff → destination** pipeline:
 
 1. Source contacts are read from the source provider (e.g. Planning Center) and merged with manual contacts stored in the database.
 2. The merged list is compared against the current members of the destination (e.g. a Google Group).
@@ -180,7 +180,7 @@ assets/                  # Stimulus controllers and JS entry point
 
 ### Prerequisites
 
-- PHP 8.3 or 8.5 with `sodium`, `intl`, and either the `pdo_pgsql` or `pdo_mysql` extension. Production runs PHP 8.3; PHP 8.5 is recommended for local development.
+- PHP 8.5.13 or newer with `sodium`, `intl`, and either the `pdo_pgsql` or `pdo_mysql` extension. Production and CI run PHP 8.5.13. Use PHP 8.5.13 or newer locally.
 - [Composer](https://getcomposer.org/)
 - PostgreSQL 16+ or MySQL 8.0+
 

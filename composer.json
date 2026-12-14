@@ -10,39 +10,39 @@
     ],
     "license": "proprietary",
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.5.13",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "caseyamcl/guzzle_retry_middleware": "^2.13",
-        "doctrine/dbal": "^3.8",
-        "doctrine/doctrine-bundle": "^2.13",
-        "doctrine/doctrine-migrations-bundle": "^3.4",
+        "caseyamcl/guzzle_retry_middleware": "^3.0.0",
+        "doctrine/dbal": "^4.6.0",
+        "doctrine/doctrine-bundle": "^3.4.2",
+        "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.6",
         "dragonmantank/cron-expression": "^3.4",
         "google/apiclient": "^2.16",
-        "guzzlehttp/guzzle": "^7.0",
-        "symfony/asset-mapper": "^7.2",
-        "symfony/console": "^7.2",
-        "symfony/doctrine-messenger": "^7.2",
-        "symfony/dotenv": "^7.2",
+        "guzzlehttp/guzzle": "^8.7.0",
+        "symfony/asset-mapper": "^8.2.1",
+        "symfony/console": "^8.2.1",
+        "symfony/doctrine-messenger": "^8.2.0",
+        "symfony/dotenv": "^8.2.1",
         "symfony/flex": "^2",
-        "symfony/form": "^7.2",
-        "symfony/framework-bundle": "^7.2",
-        "symfony/mailer": "^7.2",
-        "symfony/messenger": "^7.2",
+        "symfony/form": "^8.2.1",
+        "symfony/framework-bundle": "^8.2.1",
+        "symfony/mailer": "^8.2.1",
+        "symfony/messenger": "^8.2.1",
         "symfony/monolog-bundle": "^4.0",
-        "symfony/rate-limiter": "^7.2",
-        "symfony/runtime": "^7.2",
-        "symfony/scheduler": "^7.2",
-        "symfony/security-bundle": "^7.2",
-        "symfony/stimulus-bundle": "^2.32",
-        "symfony/twig-bundle": "^7.2",
-        "symfony/uid": "^7.2",
-        "symfony/ux-icons": "^2.32",
-        "symfony/ux-turbo": "^2.32",
-        "symfony/ux-twig-component": "^2.32",
-        "symfony/validator": "^7.2",
-        "symfony/yaml": "^7.2",
+        "symfony/rate-limiter": "^8.2.1",
+        "symfony/runtime": "^8.2.1",
+        "symfony/scheduler": "^8.2.1",
+        "symfony/security-bundle": "^8.2.1",
+        "symfony/stimulus-bundle": "^3.8.0",
+        "symfony/twig-bundle": "^8.2.1",
+        "symfony/uid": "^8.2.1",
+        "symfony/ux-icons": "^3.8.1",
+        "symfony/ux-turbo": "^3.8.0",
+        "symfony/ux-twig-component": "^3.8.0",
+        "symfony/validator": "^8.2.1",
+        "symfony/yaml": "^8.2.1",
         "symfonycasts/tailwind-bundle": "^1.0",
         "symfonycasts/verify-email-bundle": "^1.18",
         "tales-from-a-dev/twig-tailwind-extra": "^1.1",
@@ -52,9 +52,9 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
         "mockery/mockery": "^1.6",
-        "phpunit/phpunit": "^11.0 || ^12.0",
+        "phpunit/phpunit": "^13.5.2",
         "roave/security-advisories": "dev-master",
-        "symfony/ux-toolkit": "^2.32"
+        "symfony/ux-toolkit": "^3.8.0"
     },
     "config": {
         "preferred-install": {
@@ -62,7 +62,12 @@
         },
         "sort-packages": true,
         "platform": {
-            "php": "8.3.30"
+            "php": "8.5.13"
+        },
+        "policy": {
+            "cooldown": {
+                "period": "72 hours"
+            }
         },
         "allow-plugins": {
             "symfony/flex": true,
@@ -134,7 +139,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "^7.2"
+            "require": "^8.2"
         }
     }
 }

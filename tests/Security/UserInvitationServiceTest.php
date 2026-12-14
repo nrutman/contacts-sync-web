@@ -166,7 +166,7 @@ class UserInvitationServiceTest extends MockeryTestCase
             ->andThrow(new \RuntimeException('SMTP connection failed'));
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('SMTP connection failed');
+        $this->expectExceptionMessageIsOrContains('SMTP connection failed');
 
         $this->service->sendInvitation($user);
     }
