@@ -30,6 +30,7 @@
 # Symfony Flex auto-generated files
 /config/reference.php
 /config/preload.php
+/config/schema.json
 
 ###> phpunit/phpunit ###
 /phpunit.xml
