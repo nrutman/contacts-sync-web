@@ -12,6 +12,9 @@ jobs:
         steps:
             - uses: actions/checkout@v7.0.1
 
+            - name: Test deployment script
+              run: bash scripts/tests/deploy-test.sh
+
             - name: Setup PHP
               uses: shivammathur/setup-php@2.40.0
               with:
