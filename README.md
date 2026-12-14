@@ -116,6 +116,14 @@ For local development, use `composer run-script dev` instead — it clears the c
 
 After the initial deploy, subsequent updates use [`scripts/deploy.sh`](scripts/deploy.sh), which runs the post-pull steps in order: `composer install --no-dev --optimize-autoloader`, database migrations, and `composer run-script build` (cache clear + asset compile). It refuses to run unless `APP_ENV=prod`.
 
+The script uses `composer` from `PATH`, or falls back to `php "$HOME/composer.phar"` on shared hosting. Override this with `COMPOSER_BINARY` in the shell environment or `.env.local`, with the shell taking precedence:
+
+```dotenv
+COMPOSER_BINARY=/home3/provchurch/composer.phar
+```
+
+The value must be a command name or a literal path, not a command with arguments. Use an absolute path in `.env.local`; shell expansions such as `~` and `$HOME` are not expanded there by the deployment script. Quote paths containing spaces. Readable `.phar` files run through `php`; other values must be executable. The CLI `php` must be version 8.5.13 or newer, even if the web server already uses that version.
+
 A committed `post-merge` git hook ([`.githooks/post-merge`](.githooks/post-merge)) invokes the deploy script automatically after every `git pull` / `git merge`, gated on `APP_ENV=prod` so it's a silent no-op on developer machines. On prod, just pull:
 
 ```bash
