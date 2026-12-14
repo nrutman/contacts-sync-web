@@ -21,6 +21,16 @@ if [ "${APP_ENV:-}" != "prod" ]; then
     exit 1
 fi
 
+if [ -z "${PHP_BINARY:-}" ] && [ -f .env.local ]; then
+    PHP_BINARY=$(sed -nE 's/^[[:space:]]*PHP_BINARY[[:space:]]*=[[:space:]]*(.*)/\1/p' .env.local \
+        | tail -1 | sed -E "s/^[\"']//; s/[\"']$//")
+fi
+
+if ! php_binary=$(command -v "${PHP_BINARY:-php}") || [ ! -f "$php_binary" ] || [ ! -x "$php_binary" ]; then
+    echo "[deploy] PHP_BINARY is not an executable: ${PHP_BINARY:-php}" >&2
+    exit 1
+fi
+
 if [ -z "${COMPOSER_BINARY:-}" ] && [ -f .env.local ]; then
     COMPOSER_BINARY=$(sed -nE 's/^[[:space:]]*COMPOSER_BINARY[[:space:]]*=[[:space:]]*(.*)/\1/p' .env.local \
         | tail -1 | sed -E "s/^[\"']//; s/[\"']$//")
@@ -28,7 +38,7 @@ fi
 
 if [ -n "${COMPOSER_BINARY:-}" ]; then
     if [[ "$COMPOSER_BINARY" = *.phar ]] && [ -r "$COMPOSER_BINARY" ]; then
-        composer_command=(php "$COMPOSER_BINARY")
+        composer_command=("$php_binary" "$COMPOSER_BINARY")
     elif command -v "$COMPOSER_BINARY" >/dev/null 2>&1; then
         composer_command=("$COMPOSER_BINARY")
     else
@@ -38,7 +48,7 @@ if [ -n "${COMPOSER_BINARY:-}" ]; then
 elif command -v composer >/dev/null 2>&1; then
     composer_command=(composer)
 elif [ -f "$HOME/composer.phar" ]; then
-    composer_command=(php "$HOME/composer.phar")
+    composer_command=("$php_binary" "$HOME/composer.phar")
 else
     echo "[deploy] Composer not found on PATH or at $HOME/composer.phar." >&2
     exit 1
@@ -48,7 +58,7 @@ echo "[deploy] Installing PHP dependencies (no dev, optimized autoloader)..."
 "${composer_command[@]}" install --no-dev --optimize-autoloader --no-interaction
 
 echo "[deploy] Running database migrations..."
-php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+"$php_binary" bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 
 echo "[deploy] Building (clears cache, compiles assets)..."
 "${composer_command[@]}" run-script build
