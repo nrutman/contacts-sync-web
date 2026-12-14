@@ -24,7 +24,7 @@ class ProviderRegistryTest extends MockeryTestCase
         $registry = new ProviderRegistry([]);
 
         $this->expectException(ProviderNotFoundException::class);
-        $this->expectExceptionMessage('Provider "unknown" not found.');
+        $this->expectExceptionMessageIsOrContains('Provider "unknown" not found.');
 
         $registry->get('unknown');
     }

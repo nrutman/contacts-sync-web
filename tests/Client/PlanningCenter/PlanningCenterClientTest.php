@@ -333,7 +333,7 @@ class PlanningCenterClientTest extends MockeryTestCase
         );
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'The list `list@list.com` could not be found.',
         );
 
@@ -458,7 +458,7 @@ class PlanningCenterClientTest extends MockeryTestCase
         );
 
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage(
+        $this->expectExceptionMessageIsOrContains(
             'The list `list@list.com` could not be found.',
         );
 

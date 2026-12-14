@@ -55,7 +55,7 @@ class FileProviderTest extends TestCase
     public function testSaveContentsFailureThrowsException(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Failed to write file');
+        $this->expectExceptionMessageIsOrContains('Failed to write file');
 
         set_error_handler(static function () {
             return true;

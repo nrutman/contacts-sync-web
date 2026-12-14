@@ -554,7 +554,7 @@ class GoogleClientTest extends MockeryTestCase
             ->andThrow(new \RuntimeException('refresh failed'));
 
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('refresh failed');
+        $this->expectExceptionMessageIsOrContains('refresh failed');
 
         $this->target->initialize();
     }
