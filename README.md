@@ -120,9 +120,15 @@ The script uses `composer` from `PATH`, or falls back to `php "$HOME/composer.ph
 
 ```dotenv
 COMPOSER_BINARY=/home3/provchurch/composer.phar
+# Example only: use the PHP 8.5 CLI path installed on your host.
+PHP_BINARY=/opt/cpanel/ea-php85/root/usr/bin/php
 ```
 
-The value must be a command name or a literal path, not a command with arguments. Use an absolute path in `.env.local`; shell expansions such as `~` and `$HOME` are not expanded there by the deployment script. Quote paths containing spaces. Readable `.phar` files run through `php`; other values must be executable. The CLI `php` must be version 8.5.13 or newer, even if the web server already uses that version.
+Both values accept a command name or a literal path, not a command with arguments. Use absolute paths in `.env.local`; shell expansions such as `~` and `$HOME` are not expanded there by the deployment script. Quote paths containing spaces.
+
+`PHP_BINARY` defaults to `php` on `PATH`. It selects the interpreter for Composer PHARs and database migrations. Composer's `@php` scripts use the interpreter running Composer. Set `COMPOSER_BINARY` to a `.phar` path to use the same PHP version throughout deployment. A standalone Composer executable or wrapper controls its own interpreter.
+
+The selected PHP must be version 8.5.13 or newer, even if the web server already uses that version. Verify its full path with `/path/to/php -v` before deployment. Shell environment settings take precedence over `.env.local` for both variables.
 
 A committed `post-merge` git hook ([`.githooks/post-merge`](.githooks/post-merge)) invokes the deploy script automatically after every `git pull` / `git merge`, gated on `APP_ENV=prod` so it's a silent no-op on developer machines. On prod, just pull:
 

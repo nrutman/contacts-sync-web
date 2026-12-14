@@ -26,7 +26,7 @@ export HOME="$temp_dir/home with spaces"
 export PATH="$temp_dir/bin"
 export APP_ENV=prod
 export DEPLOY_TEST_LOG="$temp_dir/commands.log"
-unset COMPOSER_BINARY
+unset COMPOSER_BINARY PHP_BINARY
 printf 'APP_ENV=prod\n' > "$temp_dir/app/.env.local"
 
 assert_log() {
@@ -67,6 +67,35 @@ php <bin/console> <doctrine:migrations:migrate> <--no-interaction> <--allow-no-m
 php <$HOME/custom composer.phar> <run-script> <build>"
 printf 'PASS: Dotenv PHAR overrides PATH and preserves spaces\n'
 
+/bin/cp "$temp_dir/bin/php" "$HOME/custom php"
+printf 'COMPOSER_BINARY="%s"\nPHP_BINARY=\x27%s\x27\n' "$HOME/custom composer.phar" "$HOME/custom php" > "$temp_dir/app/.env.local"
+: > "$DEPLOY_TEST_LOG"
+/bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output"
+assert_log "custom php <$HOME/custom composer.phar> <install> <--no-dev> <--optimize-autoloader> <--no-interaction>
+custom php <bin/console> <doctrine:migrations:migrate> <--no-interaction> <--allow-no-migration>
+custom php <$HOME/custom composer.phar> <run-script> <build>"
+printf 'PASS: Dotenv PHP path with spaces runs PHAR and migrations\n'
+
+/bin/cp "$temp_dir/bin/php" "$temp_dir/bin/php85"
+: > "$DEPLOY_TEST_LOG"
+PHP_BINARY=php85 /bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output"
+assert_log "php85 <$HOME/custom composer.phar> <install> <--no-dev> <--optimize-autoloader> <--no-interaction>
+php85 <bin/console> <doctrine:migrations:migrate> <--no-interaction> <--allow-no-migration>
+php85 <$HOME/custom composer.phar> <run-script> <build>"
+printf 'PASS: Shell PHP command overrides dotenv PHP\n'
+
+for invalid_php in 'php; exit 0' '/missing/php' "$HOME" "$HOME/custom composer.phar"; do
+    : > "$DEPLOY_TEST_LOG"
+    if PHP_BINARY="$invalid_php" /bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output" 2>&1; then
+        printf 'Invalid PHP override unexpectedly succeeded: %s\n' "$invalid_php" >&2
+        exit 1
+    fi
+    assert_log ''
+    [[ $(< "$temp_dir/output") == *'PHP_BINARY is not an executable'* ]]
+    printf 'PASS: Invalid PHP rejected before Composer: %s\n' "$invalid_php"
+done
+
+printf 'COMPOSER_BINARY="%s"\n' "$HOME/custom composer.phar" > "$temp_dir/app/.env.local"
 : > "$DEPLOY_TEST_LOG"
 if COMPOSER_BINARY='composer; exit 0' /bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output" 2>&1; then
     printf 'Invalid override unexpectedly succeeded\n' >&2
@@ -84,6 +113,13 @@ assert_log "php <$HOME/composer.phar> <install> <--no-dev> <--optimize-autoloade
 php <bin/console> <doctrine:migrations:migrate> <--no-interaction> <--allow-no-migration>
 php <$HOME/composer.phar> <run-script> <build>"
 printf 'PASS: PHAR fallback preserves paths with spaces\n'
+
+: > "$DEPLOY_TEST_LOG"
+PHP_BINARY="$HOME/custom php" /bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output"
+assert_log "custom php <$HOME/composer.phar> <install> <--no-dev> <--optimize-autoloader> <--no-interaction>
+custom php <bin/console> <doctrine:migrations:migrate> <--no-interaction> <--allow-no-migration>
+custom php <$HOME/composer.phar> <run-script> <build>"
+printf 'PASS: Home PHAR fallback uses configured PHP\n'
 
 : > "$DEPLOY_TEST_LOG"
 if FAIL_INSTALL=1 /bin/bash "$temp_dir/app/scripts/deploy.sh" > "$temp_dir/output" 2>&1; then
